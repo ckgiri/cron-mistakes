@@ -3,6 +3,7 @@
 dir=$(mktemp -d)
 trap 'rm -rf "$dir"' EXIT
 
+# shellcheck disable=SC2016  # the inner shell expands it
 job='echo started >> "$0"; sleep 1'
 
 for _ in 1 2 3; do sh -c "$job" "$dir/plain" & done
