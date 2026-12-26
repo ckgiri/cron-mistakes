@@ -1,0 +1,16 @@
+# Put both files into /etc/systemd/system, then:
+#   systemctl daemon-reload
+#   systemctl enable --now shop-backup.timer
+#   systemctl list-timers
+#   journalctl -u shop-backup.service
+
+[Unit]
+Description=Nightly database backup of the shop
+
+[Timer]
+OnCalendar=*-*-* 01:17:00 UTC
+RandomizedDelaySec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

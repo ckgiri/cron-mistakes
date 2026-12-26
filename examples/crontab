@@ -1,0 +1,12 @@
+# Jobs of the user "shop". All times are UTC.
+# Install with: crontab examples/crontab (this replaces the whole crontab)
+MAILTO=""
+
+# Orders from the marketplace, every 5 minutes. Ask: team orders
+*/5 * * * * /opt/shop/bin/safe-job.sh sync-orders 10m /opt/shop/bin/sync-orders >> /var/log/shop/cron.log 2>&1
+
+# Database backup, every night. Ask: team platform
+17 1 * * * PING_URL=https://hc-ping.com/your-id /opt/shop/bin/safe-job.sh backup 2h /opt/shop/bin/backup >> /var/log/shop/cron.log 2>&1
+
+# Report on the first Monday of the month. Ask: finance
+7 6 1-7 * * [ "$(date +\%u)" = 1 ] && /opt/shop/bin/safe-job.sh report 30m /opt/shop/bin/monthly-report >> /var/log/shop/cron.log 2>&1

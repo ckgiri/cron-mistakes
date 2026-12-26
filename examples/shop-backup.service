@@ -1,0 +1,8 @@
+[Unit]
+Description=Database backup of the shop
+
+[Service]
+Type=oneshot
+User=shop
+ExecStart=/opt/shop/bin/backup
+TimeoutStartSec=2h

@@ -1,0 +1,22 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: shop-backup
+spec:
+  schedule: "17 1 * * *"
+  timeZone: "Etc/UTC"
+  concurrencyPolicy: Forbid        # the default allows overlapping runs
+  startingDeadlineSeconds: 3600    # start up to an hour late, then skip it
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      activeDeadlineSeconds: 7200  # stop after two hours
+      backoffLimit: 2              # try again at most twice
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: backup
+              image: example.com/shop/backup:1.4.2
+              command: ["/app/backup"]
